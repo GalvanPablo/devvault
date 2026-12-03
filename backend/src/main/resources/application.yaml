@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: devvault-api
+
+  # Conexión a PostgreSQL (Docker)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devvault_db
+    username: devvault_user
+    password: devvault_secret_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Conexión a Redis (Docker) y Sesiones
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  session:
+    store-type: redis
+
+  # Configuración de GraphQL y consola visual GraphiQL (solo en desarrollo)
+  graphql:
+    graphiql:
+      enabled: true
